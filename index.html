@@ -46,7 +46,12 @@ const PAY_LINK = "https://paypal.me/MightyBeesRobotics";   // PayPal.me. Payers 
             with the bank is safer here than a personal phone number. */
 const VENMO = "Jessica-Landwersiek";
 const CASHAPP = "$JessicaLandwersiek";
-const ZELLE = "786-896-6164";
+/* Split into pieces on purpose. A phone number written out in one piece gets
+   harvested off public pages by bots; in pieces it doesn't match what they
+   look for, and the page puts it back together when someone asks to see it.
+   To change it, edit the pieces. To drop Zelle entirely, empty the list. */
+const ZELLE_PARTS = ["786", "896", "6164"];
+const ZELLE_QR = "photos/zelle-qr.png";   // "" hides the code and shows the number on its own
 
 /* Temporary switches. Flip these back when the site is ready. */
 const UNDER_CONSTRUCTION = false;  // true shows the "under construction" banner at the top of every page
@@ -431,13 +436,25 @@ h2{
 .way em{font-style:normal;font-weight:400;font-size:13.5px;color:var(--mute);display:block}
 .way-zelle{cursor:default;align-items:flex-start;display:block}
 .way-zelle:hover{border-color:var(--rule);background:var(--paper)}
+.zl-qr{
+  display:block;
+  width:180px;
+  height:180px;
+  margin:12px 0 10px;
+  border:1px solid var(--rule);
+  background:#fff;
+  padding:7px;
+  border-radius:3px;
+  image-rendering:pixelated;
+}
 .zl-addr{
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:15px;
+  font-size:16px;
   font-weight:400;
   word-break:break-all;
   margin:4px 0 9px;
 }
+.zl-addr[hidden]{display:none}
 .zl-copy{
   font-family:inherit;
   font-size:13.5px;
@@ -688,6 +705,7 @@ footer{
           <h3 class="tb-pick">Then pick how you'd like to pay</h3>
           <div class="ways" id="ways"></div>
           <p class="tb-foot">Your note gets copied when you pick one, so you can paste it in.</p>
+          <p class="tb-foot">Venmo, Cash App and Zelle will show the name <strong>Jessica Landwersiek</strong>, the team's coach. That's us, and it's the right place. Every dollar goes to the team.</p>
         </dialog>
         <p class="emailline">Or write to us directly: <a id="emailtext" href="mailto:team@mightybeesrobotics.org?subject=Mighty%20Bees%20Robotics">team@mightybeesrobotics.org</a></p>
       </div>
@@ -751,7 +769,9 @@ footer{
     label: "Cash App", sub: "Opens Cash App, then paste the note in",
     link: () => "https://cash.app/$" + encodeURIComponent(bare(CASHAPP))
   });
-  if (set(ZELLE)) WAYS.push({ label: "Zelle", zelle: ZELLE.trim() });
+  const zelleNumber = Array.isArray(ZELLE_PARTS) && ZELLE_PARTS.length
+    ? ZELLE_PARTS.join("-") : "";
+  if (zelleNumber) WAYS.push({ label: "Zelle", zelle: zelleNumber });
 
   const pay = document.getElementById("paylink");
   if (pay) {
@@ -826,21 +846,48 @@ footer{
         const head = document.createElement("b");
         head.textContent = "Zelle or Apple Cash";
         const why = document.createElement("em");
-        why.textContent = "Neither one has a payment link. Open your bank app and pick Zelle, or send Apple Cash in Messages, to:";
+        const hasQR = set(ZELLE_QR);
+        why.textContent = hasQR
+          ? "Neither one has a payment link. Scan this with your phone camera and it opens Zelle:"
+          : "Neither one has a payment link. Open your bank app and pick Zelle, or send Apple Cash in Messages, to:";
+        wrap.append(head, why);
+
+        if (hasQR) {
+          const img = document.createElement("img");
+          img.className = "zl-qr";
+          img.src = ZELLE_QR;
+          img.alt = "Zelle QR code for the Mighty Bees";
+          img.width = 180;
+          img.height = 180;
+          img.loading = "lazy";
+          wrap.appendChild(img);
+        }
+
+        // The number stays out of the page text until someone asks for it,
+        // so it can't be scraped. Reading it on a phone needs this, because
+        // you can't scan a code on the screen you're holding.
         const addr = document.createElement("p");
         addr.className = "zl-addr";
+        addr.hidden = true;
         addr.textContent = way.zelle;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "zl-copy";
-        btn.textContent = "Copy the address";
-        btn.addEventListener("click", () => {
+        const show = document.createElement("button");
+        show.type = "button";
+        show.className = "zl-copy";
+        show.textContent = hasQR ? "Can't scan? Show the number" : "Copy the number";
+        show.addEventListener("click", () => {
+          if (addr.hidden && hasQR) {
+            addr.hidden = false;
+            show.textContent = "Copy the number";
+            say("Send to that number with Zelle, or with Apple Cash in Messages.");
+            return;
+          }
           grab(way.zelle);
-          btn.textContent = "Copied";
-          say("Address copied. Put your note in Zelle's memo field.");
-          setTimeout(() => { btn.textContent = "Copy the address"; }, 1800);
+          addr.hidden = false;
+          show.textContent = "Copied";
+          say("Number copied. Put your note in the memo field.");
+          setTimeout(() => { show.textContent = "Copy the number"; }, 1800);
         });
-        wrap.append(head, why, addr, btn);
+        wrap.append(addr, show);
         ways.appendChild(wrap);
         return;
       }
