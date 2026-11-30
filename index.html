@@ -34,7 +34,19 @@
    These three values below are settings, not content, and rarely change. */
 const TEAM_NUMBER = "31800";
 const CONTACT = "team@mightybeesrobotics.org";
-const PAY_LINK = "https://paypal.me/MightyBeesRobotics";   // the team's PayPal.me link; anyone can pay by card
+const PAY_LINK = "https://paypal.me/MightyBeesRobotics";   // PayPal.me. Payers are asked to sign in to PayPal
+
+/* The other ways to give. Leave any of these as "" and it won't show up.
+   VENMO    just the username, no @ sign      e.g. "Mighty-Bees"
+   CASHAPP  the cashtag, with the $           e.g. "$mightybees"
+   ZELLE    the email or phone number enrolled with Zelle, also used for
+            Apple Cash. Neither has payment links, so the page just shows
+            this for people to type into their own app. Whatever goes here
+            is public to anyone who opens the site, so an email enrolled
+            with the bank is safer here than a personal phone number. */
+const VENMO = "Jessica-Landwersiek";
+const CASHAPP = "$JessicaLandwersiek";
+const ZELLE = "786-896-6164";
 
 /* Temporary switches. Flip these back when the site is ready. */
 const UNDER_CONSTRUCTION = false;  // true shows the "under construction" banner at the top of every page
@@ -395,19 +407,50 @@ h2{
   cursor:pointer;
 }
 .tb-x:hover,.tb-x:focus-visible{color:var(--ink)}
-.tb-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.tb-skip{
+.tb-pick{margin-top:22px;padding-top:19px;border-top:1px solid var(--rule)}
+.ways{display:grid;gap:9px;margin-top:12px}
+.way{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  text-align:left;
   font-family:inherit;
-  font-size:14.5px;
-  color:var(--mute);
-  background:none;
-  border:0;
-  padding:4px 0;
+  font-size:16px;
+  font-weight:600;
+  color:var(--ink);
+  background:var(--paper);
+  border:1.5px solid var(--rule);
+  border-radius:3px;
+  padding:13px 15px;
   cursor:pointer;
-  text-decoration:underline;
-  text-underline-offset:2px;
+  text-decoration:none;
 }
-.tb-skip:hover,.tb-skip:focus-visible{color:var(--ink)}
+.way:hover,.way:focus-visible{border-color:var(--iq);background:#fff}
+.way b{flex:1;font-weight:600}
+.way em{font-style:normal;font-weight:400;font-size:13.5px;color:var(--mute);display:block}
+.way-zelle{cursor:default;align-items:flex-start;display:block}
+.way-zelle:hover{border-color:var(--rule);background:var(--paper)}
+.zl-addr{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:15px;
+  font-weight:400;
+  word-break:break-all;
+  margin:4px 0 9px;
+}
+.zl-copy{
+  font-family:inherit;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--ink);
+  background:var(--card);
+  border:1.5px solid var(--ink);
+  border-radius:3px;
+  padding:6px 12px;
+  cursor:pointer;
+}
+.zl-copy:hover,.zl-copy:focus-visible{background:var(--bag)}
+.tb-foot{margin-top:14px;font-size:13.5px;line-height:1.5;color:var(--mute)}
 .thankbox h3{font-size:17px;margin-bottom:6px}
 .tb-why{font-size:14.5px;line-height:1.5;color:var(--mute);margin-bottom:16px}
 .tb-field{margin-bottom:13px}
@@ -640,11 +683,11 @@ footer{
           </div>
           <label class="tb-check"><input type="checkbox" id="tb-amount"> You can show how much I gave</label>
           <label class="tb-check"><input type="checkbox" id="tb-anon"> Thank me as Anonymous instead</label>
-          <div class="tb-row">
-            <button type="button" class="tb-go" id="tb-go">Copy my note and pay</button>
-            <button type="button" class="tb-skip" id="tb-skip">Skip, just take me to PayPal</button>
-          </div>
           <p class="tb-done" id="tb-done" hidden></p>
+
+          <h3 class="tb-pick">Then pick how you'd like to pay</h3>
+          <div class="ways" id="ways"></div>
+          <p class="tb-foot">Your note gets copied when you pick one, so you can paste it in.</p>
         </dialog>
         <p class="emailline">Or write to us directly: <a id="emailtext" href="mailto:team@mightybeesrobotics.org?subject=Mighty%20Bees%20Robotics">team@mightybeesrobotics.org</a></p>
       </div>
@@ -688,6 +731,28 @@ footer{
   setHref("shopmail", mailHref);
   const emailtext = document.getElementById("emailtext");
   if (emailtext) { emailtext.href = mailHref; emailtext.textContent = CONTACT; }
+  /* Every way to give that's been filled in at the top of this file. Each one
+     builds its own link when it's pressed, so the note can ride along where
+     the app supports it. Zelle has no links at all, so it's handled as an
+     address to copy rather than a button that goes somewhere. */
+  const set = v => typeof v === "string" && v.trim() && v.charAt(0) !== "[";
+  const bare = v => v.trim().replace(/^[@$]/, "");
+  const WAYS = [];
+  if (set(PAY_LINK)) WAYS.push({
+    label: "PayPal", sub: "You'll be asked to sign in to PayPal",
+    link: () => PAY_LINK
+  });
+  if (set(VENMO)) WAYS.push({
+    label: "Venmo", sub: "Opens Venmo with the note already filled in",
+    link: note => "https://venmo.com/" + encodeURIComponent(bare(VENMO)) +
+                  "?txn=pay" + (note ? "&note=" + encodeURIComponent(note) : "")
+  });
+  if (set(CASHAPP)) WAYS.push({
+    label: "Cash App", sub: "Opens Cash App, then paste the note in",
+    link: () => "https://cash.app/$" + encodeURIComponent(bare(CASHAPP))
+  });
+  if (set(ZELLE)) WAYS.push({ label: "Zelle", zelle: ZELLE.trim() });
+
   const pay = document.getElementById("paylink");
   if (pay) {
     if (!DONATIONS_OPEN) {
@@ -696,8 +761,9 @@ footer{
       pay.textContent = "Donations coming soon";
       pay.classList.add("disabled");
       pay.setAttribute("aria-disabled", "true");
-    } else if (PAY_LINK && PAY_LINK.charAt(0) !== "[") {
-      pay.href = PAY_LINK;
+    } else if (WAYS.length) {
+      // Goes to the first way on its own if the popup can't run.
+      pay.href = WAYS[0].zelle ? mailHref : WAYS[0].link("");
       pay.textContent = "Donate or pay";
     } else {
       // No payment link set yet, so send people to email rather than a dead button.
@@ -707,30 +773,29 @@ footer{
   }
 
   /* The "how would you like to be thanked" box. It opens over the page when
-     someone presses the donate button, builds the wording, copies it, and
-     sends them on to PayPal. Nothing is sent anywhere and nothing is kept. */
+     someone presses the donate button, writes the wording, copies it, and
+     sends them on to whichever app they pick. Nothing is sent anywhere and
+     nothing is kept. */
   (function () {
     const box = document.getElementById("thanksdlg");
     if (!box) return;
-    if (!DONATIONS_OPEN || !PAY_LINK || PAY_LINK.charAt(0) === "[") return;
+    if (!DONATIONS_OPEN || !WAYS.length) return;
 
     const name   = document.getElementById("tb-name");
     const site   = document.getElementById("tb-site");
     const amount = document.getElementById("tb-amount");
     const anon   = document.getElementById("tb-anon");
-    const go     = document.getElementById("tb-go");
-    const skip   = document.getElementById("tb-skip");
     const shut   = document.getElementById("tb-x");
     const done   = document.getElementById("tb-done");
-    if (!name || !site || !amount || !anon || !go || !skip || !shut || !done) return;
-    // Older browsers without <dialog> just follow the link to PayPal.
+    const ways   = document.getElementById("ways");
+    if (!name || !site || !amount || !anon || !shut || !done || !ways) return;
+    // Older browsers without <dialog> just follow the link on the button.
     if (typeof box.showModal !== "function") return;
 
-    function toPayPal() { window.open(PAY_LINK, "_blank", "noopener"); }
     function close() { if (box.open) box.close(); }
 
     // The donate button opens the box instead of leaving the page. The link
-    // itself still points at PayPal, so it works without any of this.
+    // itself still points somewhere real, so it works without any of this.
     if (pay) {
       pay.addEventListener("click", e => {
         if (!pay.getAttribute("href")) return;
@@ -741,9 +806,65 @@ footer{
       });
     }
     shut.addEventListener("click", close);
-    skip.addEventListener("click", () => { close(); toPayPal(); });
 
     function say(msg) { done.textContent = msg; done.hidden = false; }
+
+    /* Copies without waiting, because the browser blocks a new tab that
+       opens after an await. */
+    function grab(text) {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try { navigator.clipboard.writeText(text); return; } catch (e) { /* falls through */ }
+      }
+      fallbackCopy(text, () => {});
+    }
+
+    WAYS.forEach(way => {
+      if (way.zelle) {
+        const wrap = document.createElement("div");
+        wrap.className = "way way-zelle";
+        const head = document.createElement("b");
+        head.textContent = "Zelle or Apple Cash";
+        const why = document.createElement("em");
+        why.textContent = "Neither one has a payment link. Open your bank app and pick Zelle, or send Apple Cash in Messages, to:";
+        const addr = document.createElement("p");
+        addr.className = "zl-addr";
+        addr.textContent = way.zelle;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "zl-copy";
+        btn.textContent = "Copy the address";
+        btn.addEventListener("click", () => {
+          grab(way.zelle);
+          btn.textContent = "Copied";
+          say("Address copied. Put your note in Zelle's memo field.");
+          setTimeout(() => { btn.textContent = "Copy the address"; }, 1800);
+        });
+        wrap.append(head, why, addr, btn);
+        ways.appendChild(wrap);
+        return;
+      }
+      const a = document.createElement("a");
+      a.className = "way";
+      a.href = way.link("");
+      a.rel = "noopener";
+      a.target = "_blank";
+      const head = document.createElement("b");
+      head.textContent = way.label;
+      const why = document.createElement("em");
+      why.textContent = way.sub;
+      head.appendChild(why);
+      a.appendChild(head);
+      a.addEventListener("click", e => {
+        const note = sentence();
+        grab(note);
+        a.href = way.link(note);
+        say(note
+          ? "Note copied. Paste it in when you pay."
+          : "No name given, so we'll thank you as Anonymous.");
+      });
+      ways.appendChild(a);
+    });
 
     // A name and "Anonymous" contradict each other, so one greys out the other.
     anon.addEventListener("change", () => {
@@ -766,18 +887,6 @@ footer{
       return s;
     }
 
-    go.addEventListener("click", () => {
-      const text = sentence();
-      if (!text) { say("Put a name in first, or tick Anonymous."); name.focus(); return; }
-      // Copy and open PayPal in the same click, or the browser blocks the tab.
-      let copied = false;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try { navigator.clipboard.writeText(text); copied = true; } catch (e) { /* falls through */ }
-      }
-      if (!copied) fallbackCopy(text, () => {});
-      say("Copied. Paste it into the note on PayPal, then close this.");
-      toPayPal();
-    });
   })();
 
   // Under-construction banner shows unless the switch is off.
