@@ -234,6 +234,40 @@ h1{
 .perk-note{color:var(--mute);font-size:14.5px !important}
 .perk a{color:var(--iq);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .perk a:hover,.perk a:focus-visible{color:var(--ink)}
+.ladder-h{font-size:21px;margin-top:42px}
+.ladder-lede{font-size:16.5px;color:var(--mute);max-width:70ch;margin-top:8px}
+.ladder{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+  border:2px solid var(--ink);
+  background:var(--card);
+}
+.ladder th,.ladder td{
+  text-align:left;
+  vertical-align:top;
+  padding:13px 16px;
+  border-bottom:1px solid var(--rule);
+  font-size:16px;
+  line-height:1.55;
+}
+.ladder thead th{
+  font-family:"Bricolage Grotesque",sans-serif;
+  font-weight:800;
+  font-size:13px;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--iq);
+  border-bottom:2px solid var(--ink);
+}
+.ladder tbody tr:last-child td{border-bottom:0}
+.ladder td:first-child{width:150px;white-space:nowrap}
+.ladder td span{display:block;font-size:13.5px;color:var(--mute);white-space:normal}
+.ladder-note{margin-top:14px;font-size:14.5px;line-height:1.55;color:var(--mute);max-width:72ch}
+@media (max-width:620px){
+  .ladder td:first-child{width:auto;white-space:normal}
+  .ladder th,.ladder td{padding:11px 12px;font-size:15px}
+}
 
 /* ── progress bar ─────────────────────────── */
 .bar{
@@ -712,7 +746,7 @@ footer{
 
       <div class="perk">
         <h3>Service hours and honors</h3>
-        <p>Students who volunteer at tournaments earn community service hours, and the Foundation issues certificates for them. It also runs the <strong>International Robotics Honor Society</strong>, started in 2018, which turns robotics work into accredited graduation honors. Members need a 3.5 GPA along with leadership and service.</p>
+        <p>Students who volunteer at tournaments earn community service hours, and the Foundation issues certificates for them. It also runs the <strong>International Robotics Honor Society</strong>, started in 2018, which turns robotics work into accredited graduation honors. Members are chosen in the final three years of high school, need a 3.5 GPA, and need ongoing service rather than a few one-day events.</p>
         <p class="perk-note">The honor society needs a school chapter, which is a thing we can look at once high school is back.</p>
         <p><a href="https://recf.org/irhs/">How the honor society works</a></p>
       </div>
@@ -725,6 +759,40 @@ footer{
       </div>
 
     </div>
+
+    <h3 class="ladder-h">What opens up when</h3>
+    <p class="ladder-lede">Almost none of this is age-gated out of reach. It arrives in order, and a student who starts in middle school arrives at the scholarship years with four seasons behind them instead of none.</p>
+
+    <table class="ladder">
+      <thead>
+        <tr><th>Grade</th><th>What a student can get</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>5 to 8</strong><br><span>where our team is now</span></td>
+          <td>Online challenges in the elementary and middle school divisions. Service hours for working tournaments. Team awards, including the judged ones that run on the notebook rather than the score.</td>
+        </tr>
+        <tr>
+          <td><strong>9 and 10</strong></td>
+          <td>The high school divisions of the online challenges, including Community Outreach, which middle schoolers can't enter. Honor society selection starts in grade 10.</td>
+        </tr>
+        <tr>
+          <td><strong>11</strong></td>
+          <td>The first college scholarships open. Rensselaer takes applications from juniors on an RECF team, Rose-Hulman from juniors and seniors.</td>
+        </tr>
+        <tr>
+          <td><strong>12</strong></td>
+          <td>Most of the scholarship money. WPI's $80,000 is for students in their final year who have applied there, and a team may nominate only one student, so a senior competes against their own teammates for the slot.</td>
+        </tr>
+        <tr>
+          <td><strong>18 and up</strong><br><span>after graduation</span></td>
+          <td>The alumni association: networking, internship access, career advice, and coming back to volunteer.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="ladder-note">A few run on age instead of grade. The Davidson Institute awards, at $50,000, $25,000 and $10,000, are for students 18 or under. The Elevate drone scholarship runs from 16 to 24.</p>
+    <p class="ladder-note">One thing to check before counting on any single scholarship: the REC Foundation and VEX separated in May 2026, and some college pages still name VEX teams specifically. Read the fine print on the one you're chasing.</p>
   </div>
 </section>
 
