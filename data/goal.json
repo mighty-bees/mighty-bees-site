@@ -1,5 +1,5 @@
 {
-  "_comment": "Two numbers. raised = how much has come in so far, in whole dollars. goal = what we're aiming for. The bar on the site fills in automatically. Change raised as money comes in and that's the only edit this file needs.",
-  "raised": 250,
+  "_comment": "Two numbers. raised = how much has come in so far, in whole dollars. goal = what we're aiming for. The counter and bar are OFF the site right now, so nothing here shows anywhere; see the note next to .tally in index.html for how to turn it back on. Keep raised accurate as money comes in and it'll be right when it does.",
+  "raised": 1680,
   "goal": 1680
 }

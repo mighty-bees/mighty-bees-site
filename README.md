@@ -100,6 +100,11 @@ The line underneath ("We meet Wednesdays and Fridays, 4 to 5") is in
 
 ## Money and goals (`data/goal.json`)
 
+> **The counter is switched off right now.** Nothing in this file shows on the
+> site. To bring it back for the next fundraiser, see the note next to `.tally`
+> in `index.html` - it has the block of markup to paste back in.
+
+
 ```json
 {
   "raised": 0,
