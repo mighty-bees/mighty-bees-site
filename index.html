@@ -215,6 +215,26 @@ h1{
   max-width:46ch;
 }
 
+/* ── what students get out of it ───────────── */
+.perks{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:26px;
+  margin-top:28px;
+}
+@media (max-width:860px){.perks{grid-template-columns:1fr;gap:22px}}
+.perk{
+  border:2px solid var(--ink);
+  border-radius:4px;
+  background:var(--card);
+  padding:22px 23px 20px;
+}
+.perk h3{font-size:19px;margin-bottom:9px}
+.perk p{font-size:16px;line-height:1.55;margin-bottom:11px}
+.perk-note{color:var(--mute);font-size:14.5px !important}
+.perk a{color:var(--iq);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.perk a:hover,.perk a:focus-visible{color:var(--ink)}
+
 /* ── progress bar ─────────────────────────── */
 .bar{
   margin-top:18px;
@@ -634,6 +654,7 @@ footer{
   <span class="mark">Mighty Bees <span class="mark-sub">Centner Robotics</span></span>
   <nav>
     <a href="#log">Build log</a>
+    <a href="#why">For students</a>
     <a href="#shop">What we make</a>
     <a href="printing.html">3D printing</a>
     <a href="#support">Support us</a>
@@ -666,6 +687,45 @@ footer{
     <div id="posts"></div>
     <button type="button" class="more" id="morebtn" aria-controls="posts" hidden></button>
 
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <h2>What the students get out of it</h2>
+    <p class="sub">Beyond the robot. All of this comes with being a registered REC Foundation team.</p>
+
+    <div class="perks">
+
+      <div class="perk">
+        <h3>Scholarships</h3>
+        <p>The REC Foundation lists <strong>more than $110 million</strong> in scholarships from <strong>over 100 universities, colleges and organizations</strong>, open to students who compete in its programs. WPI's grand prize is $80,000 over four years. Amazon Future Engineer is $40,000 and a paid summer internship. Rensselaer, Illinois Tech and Rose-Hulman all run their own.</p>
+        <p class="perk-note">Most of these are for high school juniors and seniors, so for our students this is what the years ahead look like rather than something to apply for today.</p>
+        <p><a href="https://recf.org/teams/for-participants/scholarships/">The full list</a></p>
+      </div>
+
+      <div class="perk">
+        <h3>Online challenges</h3>
+        <p>A dozen or so competitions each season that need no robot and no tournament: CAD, game design, build instructions, photography, advertising, leadership, community outreach, 3D printing. Elementary through college, entered from the classroom, judged on the work itself.</p>
+        <p class="perk-note">Our students have been working on these since September. It's the part of the season a kid can win without ever driving.</p>
+        <p><a href="https://recf.org/teams/competition/online-challenges/">This season's challenges</a></p>
+      </div>
+
+      <div class="perk">
+        <h3>Service hours and honors</h3>
+        <p>Students who volunteer at tournaments earn community service hours, and the Foundation issues certificates for them. It also runs the <strong>International Robotics Honor Society</strong>, started in 2018, which turns robotics work into accredited graduation honors. Members need a 3.5 GPA along with leadership and service.</p>
+        <p class="perk-note">The honor society needs a school chapter, which is a thing we can look at once high school is back.</p>
+        <p><a href="https://recf.org/irhs/">How the honor society works</a></p>
+      </div>
+
+      <div class="perk">
+        <h3>What it puts on an application</h3>
+        <p>The Foundation runs an internship program, industry certifications, and an alumni association that graduates join at 18 for networking and career help. Closer to hand, a season here gives a student something concrete to write about: a problem they chose, what they tried, what failed, and what they changed.</p>
+        <p class="perk-note">That's also what makes a recommendation letter worth reading. A coach who watched a student debug a drivetrain for three weeks has something specific to say.</p>
+        <p><a href="https://recf.org/teams/for-participants/">Everything for participants</a></p>
+      </div>
+
+    </div>
   </div>
 </section>
 
