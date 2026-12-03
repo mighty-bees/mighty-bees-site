@@ -74,6 +74,20 @@ A finished post looks like this:
   `http` becomes clickable automatically.
 - `photo` / `caption` - optional (see Photos below). Leave as `""` if none.
 
+**More than one photo on a post.** Swap `photo` and `caption` for a `photos`
+list. Each photo carries its own caption, so they can't get mixed up:
+
+```json
+  "photos": [
+    { "file": "dec2-flinger.jpg", "caption": "Athena's flinger attachment." },
+    { "file": "dec2-organizing.jpg", "caption": "The new project board." }
+  ]
+```
+
+Two sit side by side on a computer and stack on a phone. Three or more wrap
+onto more rows. Captions are optional - `{ "file": "shop.jpg" }` on its own is
+fine. Don't use `photo` and `photos` on the same post; pick one.
+
 ## What's coming up (`data/events.json`)
 
 The box at the top right of the page. Same idea as posts: copy the template

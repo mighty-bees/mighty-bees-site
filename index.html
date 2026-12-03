@@ -433,6 +433,22 @@ h2{
   color:var(--mute);
   max-width:520px;
 }
+/* Two or more photos on one post. Side by side on a wide screen, stacked on
+   a phone. Each one still shows whole, so a portrait and a landscape shot
+   next to each other just come out different sizes. */
+.shots{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+  align-items:start;
+  margin-top:14px;
+}
+.shots .shot{margin-top:0;max-width:100%;max-height:440px}
+.shots figcaption{max-width:100%}
+@media (max-width:620px){
+  .shots{grid-template-columns:1fr;gap:16px}
+  .shots .shot{max-height:600px}
+}
 
 /* support */
 .support{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
@@ -1146,14 +1162,17 @@ footer{
       const paras = Array.isArray(p.body) ? p.body : (p.body ? [p.body] : []);
       paras.forEach(text => div.appendChild(paragraph(text)));
 
-      if (p.photo) {
-        const img = document.createElement("img");
-        img.className = "shot";
-        img.src = "photos/" + p.photo;
-        img.loading = "lazy";
-        img.alt = p.caption || "Mighty Bees build photo";
-        div.appendChild(img);
-        if (p.caption) { const cap = document.createElement("figcaption"); cap.textContent = p.caption; div.appendChild(cap); }
+      /* A post can carry one photo ("photo" and "caption") or several
+         ("photos": a list). Two or more sit side by side on a wide screen
+         and stack on a phone. */
+      const shots = photoList(p);
+      if (shots.length === 1) {
+        div.appendChild(figure(shots[0]));
+      } else if (shots.length > 1) {
+        const row = document.createElement("div");
+        row.className = "shots";
+        shots.forEach(s => row.appendChild(figure(s)));
+        div.appendChild(row);
       }
 
       art.appendChild(div);
@@ -1181,6 +1200,45 @@ footer{
       const el = document.getElementById(location.hash.slice(1));
       if (el) requestAnimationFrame(() => el.scrollIntoView());
     });
+  }
+
+  /* Reads whichever way a post names its photos and hands back a plain list
+     of {file, caption}. Accepts "photo"/"caption" for one, or "photos" as a
+     list of either file names or {file, caption} blocks. */
+  function photoList(p) {
+    const out = [];
+    const add = (file, caption) => {
+      if (typeof file === "string" && file.trim()) {
+        out.push({ file: file.trim(), caption: typeof caption === "string" ? caption : "" });
+      }
+    };
+    if (Array.isArray(p.photos)) {
+      p.photos.forEach(item => {
+        if (typeof item === "string") add(item, "");
+        else if (item && typeof item === "object") add(item.file || item.photo, item.caption);
+      });
+    } else if (typeof p.photos === "string") {
+      add(p.photos, p.caption);
+    }
+    if (!out.length) add(p.photo, p.caption);
+    return out;
+  }
+
+  function figure(shot) {
+    const fig = document.createElement("figure");
+    fig.className = "shotwrap";
+    const img = document.createElement("img");
+    img.className = "shot";
+    img.src = "photos/" + shot.file;
+    img.loading = "lazy";
+    img.alt = shot.caption || "Mighty Bees build photo";
+    fig.appendChild(img);
+    if (shot.caption) {
+      const cap = document.createElement("figcaption");
+      cap.textContent = shot.caption;
+      fig.appendChild(cap);
+    }
+    return fig;
   }
 
   // Hides every post after the first and wires up the button. Returns a

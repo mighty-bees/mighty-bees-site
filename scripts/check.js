@@ -73,10 +73,24 @@ function isStr(s) { return typeof s === "string" && s.length > 0; }
     const body = Array.isArray(p.body) ? p.body : (isStr(p.body) ? [p.body] : null);
     if (!body || !body.length) errors.push([w, "'body' is empty - add at least one paragraph in quotes."]);
     else body.forEach((para, j) => { if (!isStr(para)) errors.push([w, "paragraph #" + (j + 1) + " should be text in \"quotes\"."]); });
-    if (isStr(p.photo)) {
-      const img = path.join(__dirname, "..", "photos", p.photo);
-      if (!fs.existsSync(img)) warnings.push([w, "photo \"" + p.photo + "\" isn't in the photos/ folder yet, so it won't show."]);
+    // Photos: either "photo" for one, or "photos" for a list.
+    const shots = [];
+    if (isStr(p.photo)) shots.push(p.photo);
+    if (Array.isArray(p.photos)) {
+      p.photos.forEach((item, j) => {
+        if (isStr(item)) { shots.push(item); return; }
+        if (item && typeof item === "object" && isStr(item.file)) { shots.push(item.file); return; }
+        errors.push([w, "photo #" + (j + 1) + " in the \"photos\" list should be { \"file\": \"name.jpg\", \"caption\": \"...\" }."]);
+      });
+    } else if (isStr(p.photos)) {
+      shots.push(p.photos);
+    } else if (p.photos !== undefined) {
+      errors.push([w, "\"photos\" should be a list [ ... ] of photos."]);
     }
+    shots.forEach(file => {
+      const img = path.join(__dirname, "..", "photos", file);
+      if (!fs.existsSync(img)) warnings.push([w, "photo \"" + file + "\" isn't in the photos/ folder yet, so it won't show."]);
+    });
   });
   ok.push("posts.json - " + shown + " post" + (shown === 1 ? "" : "s") + (templates ? " (+" + templates + " template, not published)" : ""));
 })();
