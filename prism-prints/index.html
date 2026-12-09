@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism Prints - Mighty Bees Robotics</title>
+<meta name="description" content="Prism Prints makes high quality 3D printed fidgets, mechanical collectibles and desk art. A student business running on the Mighty Bees robotics printers at Centner Academy in Miami.">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mighty Bees Robotics">
+<meta property="og:title" content="Prism Prints: precision in 3D design">
+<meta property="og:description" content="Desk toys people actually want to show off. 3D printed fidgets and mechanical collectibles, made by students.">
+<meta property="og:url" content="https://mightybeesrobotics.org/prism-prints/">
+<meta property="og:image" content="https://mightybeesrobotics.org/photos/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+/* ── Settings ─────────────────────────────────────────────────
+
+   ORDER_FORM
+   Leave it as "" and the custom-order box at the bottom of this page
+   works with no setup at all: whoever fills it in gets their order
+   copied to their clipboard to hand over or send on.
+
+   To collect orders properly instead, make a Google Form with one
+   long-answer question and a way to reach them back, then in Google
+   Forms press Send, choose the < > tab, and copy the link out of the
+   src="..." part. Paste it between the quotes below. This page will
+   then show that form right here on the page, and every order lands
+   in a spreadsheet by itself. Nothing else needs changing.
+
+   LOGO
+   Drop the Prism Prints logo into this folder as logo.png and set
+   LOGO to "logo.png" to use it in place of the drawn mark. */
+const ORDER_FORM = "";
+const LOGO = "";
+
+/* The price list, straight off the flyer. Edit, add or remove rows and
+   the page follows. A `note` is optional and shows under the price. */
+const PRICES = [
+  { size: "Mini",   price: "$3.00"  },
+  { size: "Small",  price: "$5.00"  },
+  { size: "Medium", price: "$15.00" },
+  { size: "Large",  price: "$20.00" }
+];
+</script>
+
+<style>
+:root{
+  /* Taken off the flyer: periwinkle at the top running down to indigo,
+     with the iridescent pastels used only as accents. */
+  --sky:#93A9DB;
+  --peri:#6E86C4;
+  --deep:#46589A;
+  --night:#333F74;
+  --ink:#1A2246;
+  --white:#FFFFFF;
+  --soft:rgba(255,255,255,.76);
+  --faint:rgba(255,255,255,.16);
+  --line:rgba(255,255,255,.26);
+  --pink:#F6C6DE;
+  --mint:#BFEBD9;
+  --lilac:#D4C8F5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--night);
+  color:var(--white);
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.sheet{
+  background:
+    radial-gradient(900px 520px at 85% 8%, rgba(246,198,222,.30), transparent 62%),
+    radial-gradient(760px 480px at 8% 32%, rgba(212,200,245,.26), transparent 60%),
+    radial-gradient(700px 560px at 72% 86%, rgba(191,235,217,.22), transparent 62%),
+    linear-gradient(168deg, var(--sky) 0%, var(--peri) 34%, var(--deep) 72%, var(--night) 100%);
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+
+/* ── display type, squared off like the flyer ── */
+h1,h2,h3,.mark,.pill-size,.price,.btn{
+  font-family:"Chakra Petch",system-ui,sans-serif;
+  letter-spacing:.01em;
+}
+
+/* ── top bar ── */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 0}
+.mark{display:flex;align-items:center;gap:11px;font-weight:700;font-size:19px;text-decoration:none;color:var(--white);white-space:nowrap}
+@media (max-width:420px){.mark{font-size:17px}.back{font-size:13px;padding:7px 12px}}
+.mark svg{display:block;width:34px;height:34px;flex:none}
+.mark img{display:block;width:38px;height:38px;object-fit:contain;flex:none}
+.back{
+  font-family:"Chakra Petch",sans-serif;font-weight:500;font-size:14px;
+  color:var(--soft);text-decoration:none;border:1px solid var(--line);
+  border-radius:100px;padding:8px 16px;transition:background .15s ease,color .15s ease;
+  white-space:nowrap;
+}
+.back:hover,.back:focus-visible{background:var(--faint);color:var(--white)}
+
+/* ── hero ── */
+.hero{padding:58px 0 20px}
+.kicker{
+  font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:13px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:18px;
+}
+h1{
+  font-size:clamp(40px,8vw,78px);line-height:1.02;font-weight:600;
+  text-transform:lowercase;margin-bottom:22px;
+}
+.lede{font-size:clamp(17px,2.2vw,20px);max-width:54ch;color:rgba(255,255,255,.92)}
+.rule{height:1px;background:var(--line);margin:40px 0}
+
+/* ── two column body ── */
+.cols{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:1fr;gap:36px}}
+h2{font-size:clamp(23px,3.4vw,30px);font-weight:600;text-transform:lowercase;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:8px}
+p{margin-bottom:14px;max-width:58ch;color:rgba(255,255,255,.92)}
+.by{font-size:15px;color:var(--soft);margin-top:4px}
+
+/* ── price pills ── */
+.prices{list-style:none;display:flex;flex-direction:column;gap:11px;margin:4px 0 0}
+.pill{
+  display:flex;align-items:center;gap:14px;
+  background:var(--faint);
+  border:1px solid var(--line);
+  border-radius:100px;
+  padding:13px 20px;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+.tick{flex:none;width:22px;height:22px}
+.pill-body{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
+.pill-size{font-weight:500;font-size:16px;color:rgba(255,255,255,.9)}
+.price{font-weight:700;font-size:20px;color:var(--white)}
+.pill-note{flex-basis:100%;font-size:13.5px;line-height:1.45;color:var(--soft)}
+
+/* ── the cubes ── */
+.art{display:block;width:100%;height:auto;max-width:480px;margin:0 auto}
+@media (max-width:820px){.art{max-width:340px}}
+
+/* ── order box ── */
+.order{
+  background:rgba(255,255,255,.12);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:clamp(22px,4vw,34px);
+  margin:10px 0 0;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+label{display:block;font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:0 0 7px}
+textarea,input[type=text]{
+  width:100%;
+  font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;line-height:1.55;
+  color:var(--ink);background:rgba(255,255,255,.94);
+  border:1px solid rgba(255,255,255,.5);border-radius:12px;
+  padding:13px 15px;
+}
+textarea{min-height:140px;resize:vertical;margin-bottom:16px}
+input[type=text]{margin-bottom:16px}
+textarea:focus,input[type=text]:focus{outline:3px solid var(--lilac);outline-offset:2px}
+.btn{
+  appearance:none;cursor:pointer;
+  font-weight:700;font-size:16px;letter-spacing:.01em;
+  color:var(--ink);background:var(--white);
+  border:none;border-radius:100px;padding:14px 26px;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover,.btn:focus-visible{transform:translateY(-1px);box-shadow:0 8px 22px rgba(26,34,70,.28)}
+.btn[disabled]{opacity:.55;cursor:default;transform:none;box-shadow:none}
+.said{min-height:22px;margin-top:12px;font-size:15px;color:var(--mint);font-weight:500}
+.hint{font-size:14.5px;color:var(--soft);margin-top:14px;max-width:56ch}
+.formframe{width:100%;border:0;border-radius:14px;background:rgba(255,255,255,.95);min-height:620px;display:block}
+
+/* ── footer ── */
+footer{padding:48px 0 60px;font-size:14.5px;color:var(--soft)}
+footer a{color:var(--white)}
+.foot-rule{height:1px;background:var(--line);margin-bottom:26px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+
+<body>
+<div class="sheet">
+<div class="wrap">
+
+  <div class="top">
+    <a class="mark" href="./" id="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F6C6DE"/><stop offset=".5" stop-color="#D4C8F5"/><stop offset="1" stop-color="#BFEBD9"/>
+          </linearGradient>
+        </defs>
+        <path d="M20 4 L35 31 H5 Z" fill="none" stroke="url(#pg)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M20 13 L27.5 27 H12.5 Z" fill="url(#pg)" opacity=".55"/>
+      </svg>
+      <span>Prism Prints</span>
+    </a>
+    <a class="back" href="/">&#8592; Mighty Bees Robotics</a>
+  </div>
+
+  <section class="hero">
+    <p class="kicker">3D print workshop</p>
+    <h1>prism prints:<br>precision in 3d design</h1>
+    <p class="lede">Desk toys that people actually want to show off.</p>
+  </section>
+
+  <div class="rule"></div>
+
+  <div class="cols">
+    <div>
+      <h2>prism prints:</h2>
+      <p>We are Prism Prints, and we make desk toys that people actually want to show off. We are moving past the era of cheap, disposable plastic to create high quality, beautifully designed 3D printed fidgets and mechanical collectibles that also serve as desk art.</p>
+      <p class="by">By Iago Garcia and Jack Reis. Printed on the Mighty Bees robotics printers at Centner Academy.</p>
+
+      <h2 style="margin-top:34px">what it costs</h2>
+      <ul class="prices" id="prices"></ul>
+    </div>
+
+    <div>
+      <svg class="art" viewBox="0 0 400 420" role="img" aria-label="Three iridescent cubes tumbling">
+        <defs>
+          <linearGradient id="fa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#D4C8F5" stop-opacity=".85"/></linearGradient>
+          <linearGradient id="fb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFEBD9" stop-opacity=".9"/><stop offset="1" stop-color="#93A9DB" stop-opacity=".85"/></linearGradient>
+          <linearGradient id="fc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F6C6DE" stop-opacity=".92"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".7"/></linearGradient>
+        </defs>
+        <g stroke="rgba(26,34,70,.35)" stroke-width="1.4" stroke-linejoin="round">
+          <g transform="translate(118 36) rotate(-9)">
+            <path d="M0 40 L70 0 L140 40 L70 80 Z" fill="url(#fa)"/>
+            <path d="M0 40 V130 L70 170 V80 Z" fill="url(#fb)"/>
+            <path d="M140 40 V130 L70 170 V80 Z" fill="url(#fc)"/>
+          </g>
+          <g transform="translate(36 192) rotate(7)">
+            <path d="M0 34 L60 0 L120 34 L60 68 Z" fill="url(#fc)"/>
+            <path d="M0 34 V112 L60 146 V68 Z" fill="url(#fa)"/>
+            <path d="M120 34 V112 L60 146 V68 Z" fill="url(#fb)"/>
+          </g>
+          <g transform="translate(196 246) rotate(-14)">
+            <path d="M0 30 L54 0 L108 30 L54 60 Z" fill="url(#fb)"/>
+            <path d="M0 30 V100 L54 130 V60 Z" fill="url(#fc)"/>
+            <path d="M108 30 V100 L54 130 V60 Z" fill="url(#fa)"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <section>
+    <h2>custom orders</h2>
+    <p>Want something that isn't on the list? Describe it and the students will tell you whether they can print it, what it would cost and how long it would take.</p>
+    <div class="order" id="order"></div>
+  </section>
+
+  <footer>
+    <div class="foot-rule"></div>
+    <p>Prism Prints is a student business at Centner Academy, printing on the Mighty Bees robotics team's machines. Buying from them pays for their filament and for the team's printer time.</p>
+    <p style="margin-top:10px"><a href="/">Back to Mighty Bees Robotics</a></p>
+  </footer>
+
+</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── logo swap, if one has been dropped in ── */
+  if (typeof LOGO === "string" && LOGO) {
+    const brand = document.getElementById("brand");
+    const svg = brand.querySelector("svg");
+    const img = document.createElement("img");
+    img.src = LOGO;
+    img.alt = "";
+    svg.replaceWith(img);
+  }
+
+  /* ── price list ── */
+  const tick =
+    '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="10.4" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.6"/>' +
+    '<path d="M7.4 12.3 L10.6 15.4 L16.6 9" fill="none" stroke="#FFFFFF" stroke-width="2" ' +
+    'stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  const list = document.getElementById("prices");
+  PRICES.forEach(function (row) {
+    const li = document.createElement("li");
+    li.className = "pill";
+    li.innerHTML =
+      tick +
+      '<span class="pill-body">' +
+        '<span class="pill-size">' + esc(row.size) + ' print:</span>' +
+        '<span class="price">' + esc(row.price) + '</span>' +
+        (row.note ? '<span class="pill-note">' + esc(row.note) + '</span>' : '') +
+      '</span>';
+    list.appendChild(li);
+  });
+
+  /* ── custom orders ───────────────────────────────────────────
+     With a Google Form pasted into ORDER_FORM the page shows that
+     form and every order lands in a spreadsheet. Without one, the
+     box below still works: it writes the order out and copies it,
+     which needs no account and no server. This site is a set of
+     plain files, so there is nowhere on it for a form to post to. */
+  const box = document.getElementById("order");
+
+  if (typeof ORDER_FORM === "string" && ORDER_FORM.indexOf("https://") === 0) {
+    const frame = document.createElement("iframe");
+    frame.className = "formframe";
+    frame.src = ORDER_FORM;
+    frame.title = "Prism Prints custom order form";
+    frame.loading = "lazy";
+    box.appendChild(frame);
+    return;
+  }
+
+  box.innerHTML =
+    '<label for="what">What would you like made?</label>' +
+    '<textarea id="what" placeholder="Tell them what you want, roughly how big, and any colours you have in mind."></textarea>' +
+    '<label for="who">Your name, and how to reach you</label>' +
+    '<input type="text" id="who" placeholder="So they can get back to you with a price">' +
+    '<button class="btn" type="button" id="copy">Copy my order</button>' +
+    '<p class="said" id="said" role="status" aria-live="polite"></p>' +
+    '<p class="hint">Copying puts your order on your clipboard. Paste it into a message to Iago or Jack, or hand it to them at school.</p>';
+
+  const what = document.getElementById("what");
+  const who = document.getElementById("who");
+  const said = document.getElementById("said");
+
+  document.getElementById("copy").addEventListener("click", function () {
+    const wantText = what.value.trim();
+    if (!wantText) {
+      said.style.color = "var(--pink)";
+      said.textContent = "Write what you'd like first.";
+      what.focus();
+      return;
+    }
+    const lines = [
+      "Prism Prints custom order",
+      "",
+      wantText,
+      "",
+      who.value.trim() ? "From: " + who.value.trim() : "From: (no name given)"
+    ].join("\n");
+
+    /* Not awaited on purpose. Awaiting the clipboard here can make the
+       browser treat what follows as something the person did not ask for.
+       Some browsers refuse writeText outright, so the old select-and-copy
+       route is kept as a fallback and the rejection is caught, not thrown. */
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lines).then(done, function () { legacy(lines); });
+    } else {
+      legacy(lines);
+    }
+
+    function legacy(text) {
+      const t = document.createElement("textarea");
+      t.value = text;
+      t.setAttribute("readonly", "");
+      t.style.position = "absolute";
+      t.style.left = "-9999px";
+      document.body.appendChild(t);
+      t.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      t.remove();
+      if (ok) { done(); } else { manual(text); }
+    }
+
+    function done() {
+      said.style.color = "var(--mint)";
+      said.textContent = "Copied. Paste it into a message to Iago or Jack.";
+    }
+
+    /* If the browser will not let us copy, leave the order selected so it
+       can be copied by hand rather than quietly losing it. */
+    function manual(text) {
+      what.value = text;
+      what.focus();
+      what.select();
+      said.style.color = "var(--pink)";
+      said.textContent = "Your browser blocked copying. The order is selected above, copy it by hand.";
+    }
+  });
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+})();
+</script>
+</body></html>

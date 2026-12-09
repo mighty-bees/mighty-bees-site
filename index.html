@@ -653,6 +653,48 @@ h2{
   .support-fab{transition:none;animation:none}
 }
 
+/* ── floating "Prism Prints" button ──
+   Sits above the Support us button in the student business's own
+   periwinkle, so the two never read as the same thing. It keeps its
+   spot whether or not donations are open, so if the Support us button
+   is hidden this one slides down into the corner on its own. */
+.prism-fab{
+  position:fixed;
+  right:18px;
+  bottom:76px;
+  z-index:50;
+  background:linear-gradient(135deg,#7D92D4 0%,#5A6CBE 100%);
+  color:#fff;
+  font-family:"Bricolage Grotesque",sans-serif;
+  font-weight:800;
+  font-size:15px;
+  letter-spacing:-.01em;
+  text-decoration:none;
+  padding:14px 20px;
+  border:2px solid var(--ink);
+  border-radius:100px;
+  box-shadow:0 4px 16px rgba(14,36,52,.22);
+  transition:filter .15s ease, transform .15s ease;
+  animation:fabSlideIn .5s cubic-bezier(.22,.75,.3,1) .35s both;
+}
+.prism-fab:hover,.prism-fab:focus-visible{
+  filter:brightness(1.1);
+  transform:scale(1.05);
+}
+.prism-fab.alone{bottom:18px}
+@media (max-width:860px){
+  .prism-fab{
+    bottom:70px;
+    right:16px;
+    padding:12px 18px;
+    font-size:14px;
+  }
+  .prism-fab.alone{bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .prism-fab{transition:none;animation:none}
+}
+
 /* ── under-construction banner + paused donate button ── */
 .construction{
   background:var(--ink);
@@ -700,6 +742,7 @@ footer{
 
 <div class="construction" id="construction">Under construction. We're still building this site, so some things here aren't finished yet.</div>
 
+<a href="/prism-prints/" class="prism-fab">Prism Prints</a>
 <a href="#support" class="support-fab">Support us</a>
 
 <header class="masthead wrap">
@@ -708,7 +751,7 @@ footer{
     <a href="#why">For students</a>
     <a href="#log">Build log</a>
     <a href="#shop">What we make</a>
-    <a href="printing.html">3D printing</a>
+    <a href="/prism-prints/">Prism Prints</a>
     <a href="#support">Support us</a>
   </nav>
 </header>
@@ -818,7 +861,7 @@ footer{
 
     <div class="goods" id="goods"></div>
 
-    <p class="made"><b>Want one?</b> <a id="shopmail" href="mailto:team@mightybeesrobotics.org?subject=Mighty%20Bees%20Robotics">Email us</a> and we'll tell you how soon we can have it ready. We also take custom jobs. If you have your own file, <a href="printing.html">send it over for a 3D print quote</a>. If you need something that doesn't exist yet, tell us and the students will design it.</p>
+    <p class="made"><b>Want one?</b> <a id="shopmail" href="mailto:team@mightybeesrobotics.org?subject=Mighty%20Bees%20Robotics">Email us</a> and we'll tell you how soon we can have it ready. We also take custom jobs. If you want a finished 3D print rather than something we built, <a href="/prism-prints/">Prism Prints</a> is the student business that runs on our machines. If you need something that doesn't exist yet, tell us and the students will design it.</p>
   </div>
 </section>
 
@@ -1084,9 +1127,14 @@ footer{
   // Under-construction banner shows unless the switch is off.
   const banner = document.getElementById("construction");
   if (banner && !UNDER_CONSTRUCTION) banner.remove();
-  // Hide the floating "Support us" button while donations are paused.
+  // Hide the floating "Support us" button while donations are paused, and
+  // drop the Prism Prints button into the corner it leaves empty.
   const fab = document.querySelector(".support-fab");
-  if (fab && !DONATIONS_OPEN) fab.remove();
+  if (fab && !DONATIONS_OPEN) {
+    fab.remove();
+    const pf = document.querySelector(".prism-fab");
+    if (pf) pf.classList.add("alone");
+  }
 
   /* ── Content from /data ──────────────────────────────────────────
      Each file loads on its own. If one is missing or has a typo, only
