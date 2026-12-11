@@ -88,6 +88,29 @@ Two sit side by side on a computer and stack on a phone. Three or more wrap
 onto more rows. Captions are optional - `{ "file": "shop.jpg" }` on its own is
 fine. Don't use `photo` and `photos` on the same post; pick one.
 
+**A video clip on a post.** Put an `.mp4` in `photos/` and name it in the same
+`photos` list. Anything ending in `.mp4` plays instead of showing as a picture:
+
+```json
+  "photos": [
+    { "file": "pc-build-team.jpg", "caption": "The PC we put together." },
+    { "file": "laser-cutting.mp4",
+      "poster": "laser-cutting-poster.jpg",
+      "caption": "The Glowforge cutting a basswood sheet." }
+  ]
+```
+
+`poster` is a still from the clip. It's what people see before they press play,
+and it's what holds the space on the page, so always include one - the checker
+warns you if you forget. Clips play muted and on a loop, with a play button;
+nothing downloads until someone presses it, so a post with a clip loads just as
+fast as one without.
+
+Keep clips **short** - about eight seconds. Nobody watches thirty. Phone video
+is also far too big to publish as-is (a 30-second clip is around 35 MB), so it
+has to be shrunk first. Ask for help with that rather than committing the file
+straight off the phone.
+
 ## What's coming up (`data/events.json`)
 
 The box at the top right of the page. Same idea as posts: copy the template
@@ -179,6 +202,8 @@ When it's empty, leave it as `[]` and the section shows "Be the first."
   resize to around 1200px wide so the page loads fast).
 - **Shoot the robot and the work, not students' faces,** until media releases are
   confirmed.
+- Video clips go in the same folder as **`.mp4`**, with a `.jpg` poster
+  alongside them. See "A video clip on a post" above.
 
 ---
 

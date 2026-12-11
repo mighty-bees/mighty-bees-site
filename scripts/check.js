@@ -79,8 +79,16 @@ function isStr(s) { return typeof s === "string" && s.length > 0; }
     if (Array.isArray(p.photos)) {
       p.photos.forEach((item, j) => {
         if (isStr(item)) { shots.push(item); return; }
-        if (item && typeof item === "object" && isStr(item.file)) { shots.push(item.file); return; }
-        errors.push([w, "photo #" + (j + 1) + " in the \"photos\" list should be { \"file\": \"name.jpg\", \"caption\": \"...\" }."]);
+        if (item && typeof item === "object" && isStr(item.file)) {
+          shots.push(item.file);
+          // A .mp4 plays as a clip. It wants a "poster" too: a still to show
+          // before anyone presses play.
+          if (isStr(item.poster)) shots.push(item.poster);
+          else if (/\.mp4$/i.test(item.file))
+            warnings.push([w, "clip \"" + item.file + "\" has no \"poster\", so the page has nothing to show until someone presses play."]);
+          return;
+        }
+        errors.push([w, "photo #" + (j + 1) + " in the \"photos\" list should be { \"file\": \"name.jpg\", \"caption\": \"...\" }, or { \"file\": \"name.mp4\", \"poster\": \"still.jpg\", \"caption\": \"...\" } for a clip."]);
       });
     } else if (isStr(p.photos)) {
       shots.push(p.photos);
@@ -89,7 +97,8 @@ function isStr(s) { return typeof s === "string" && s.length > 0; }
     }
     shots.forEach(file => {
       const img = path.join(__dirname, "..", "photos", file);
-      if (!fs.existsSync(img)) warnings.push([w, "photo \"" + file + "\" isn't in the photos/ folder yet, so it won't show."]);
+      const what = /\.mp4$/i.test(file) ? "clip" : "photo";
+      if (!fs.existsSync(img)) warnings.push([w, what + " \"" + file + "\" isn't in the photos/ folder yet, so it won't show."]);
     });
   });
   ok.push("posts.json - " + shown + " post" + (shown === 1 ? "" : "s") + (templates ? " (+" + templates + " template, not published)" : ""));
